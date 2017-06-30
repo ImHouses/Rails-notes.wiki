@@ -20,8 +20,8 @@ method empty or not (this depends of what changes we want to do in the schema)
 called *change*.
 3. The change method is where we define all changes to our schema with the use of
 the *add_column* and *create_table* methods that Rails provide us.
-4. We just run the command `rake db:migrate` for running the migration and all
-the intended changes will be done. 
+4. We run the command `rake db:migrate` for running the migration and all
+the intended changes will be done.
 ```ruby
 class CreateArticles < ActiveRecord::Migration[5.0]
   def change # The method rails runs to make all the changes to the database.
@@ -49,4 +49,16 @@ create_table(table_name, options = {})
 add_column(table_name, field_name, type, options = {})
 ```
 ### Note**
-We can either use
+For creating a table there is another way without using a block, which is not the
+best but there is this method anyway.
+```ruby
+class CreateArticles < ActiveRecord::Migration[5.0]
+  def change
+    create_table :articles
+    add_column :articles, :title, :string
+    add_column :articles, :description, :text
+    add_column :articles, :created_at, :datetime
+    add_column :articles, :updated_at, :datetime
+  end
+end
+```
