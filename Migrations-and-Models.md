@@ -19,7 +19,7 @@ is a class which extends from **ActiveRecord::Migration[5.0]** and has only one
 method empty or not (this depends of what changes we want to do in the schema)
 called *change*.
 3. The change method is where we define all changes to our schema with the use of
-the *add_column* and *create_table* methods that Rails provide us.
+the *add_column* and *create_table* methods that, by inheritance, ActiveRecord::Base provides us.
 4. We run the command `rake db:migrate` for running the migration and all
 the intended changes will be done.
 ```ruby
