@@ -6,13 +6,13 @@ language and then we can define all the changes we want to do in the database.
 The way migrations work is easy, every migration file is like the following
 code snippets and, as I said, their functionality is easy:
 1. We create a migration file using the following command:
-  ```bash
-  rails generate migration create_articles
-  ```
-  The way we name our migration files is according to the thing we want to do,
-  if we want to create a table then the name would be something like `create_something`,
-  by other way, if we want to change a table schema we would be writing something
-  like `add_something_to_tablename`.
+```bash
+rails generate migration create_articles
+```
+The way we name our migration files is according to the thing we want to do,
+if we want to create a table then the name would be something like `create_something`,
+by other way, if we want to change a table schema we would be writing something
+like `add_something_to_tablename`.
 2. A Ruby file is created at **db/migrate/** in our project folder, notice that
 is a class which extends from **ActiveRecord::Migration[5.0]** and has only one
 method empty or not (this depends of what changes we want to do in the schema)
